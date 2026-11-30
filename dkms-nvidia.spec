@@ -3,7 +3,7 @@
 
 Name:           dkms-%{dkms_name}
 Version:        620.73.04
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -30,6 +30,8 @@ Provides:       %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:       %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires(post): %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires:       dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 Conflicts:      akmod-nvidia
 
@@ -67,6 +69,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 3:620.73.04-4
+- Require dkms for the scriptlets.
+
 * Tue Nov 24 2026 Simone Caronni <negativo17@gmail.com> - 3:620.73.04-3
 - Update Thunderbolt eGPU patch, it no longer requires a patched kernel.
 
