@@ -2,8 +2,8 @@
 %global dkms_name nvidia
 
 Name:           dkms-%{dkms_name}
-Version:        620.73.04
-Release:        4%{?dist}
+Version:        620.85.02
+Release:        1%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -12,12 +12,11 @@ BuildArch:      noarch
 
 Source0:        https://github.com/NVIDIA/open-gpu-kernel-modules/archive/%{version}/open-gpu-kernel-modules-%{version}.tar.gz
 Source1:        %{name}.conf
-Patch0:         https://github.com/scaronni/open-gpu-kernel-modules/commit/b9603156d6e9d17d3a32a3078a04b4ca0f5a9cef.patch
-Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/579afda91651f52e64aacf17ebb42eaf6c83742a.patch
-Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/434f0793e8b28943bc324765fbf9366603c66f7f.patch
-Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/739a44420f963b046fc02373922285255e8fa916.patch
-Patch4:         https://github.com/scaronni/open-gpu-kernel-modules/commit/a58a8804133957148cf54d447aca3fa1b6c838a0.patch
-Patch5:         https://github.com/scaronni/open-gpu-kernel-modules/commit/e9782174f16c4ee8567172772d22f709955383a5.patch
+Patch0:         https://github.com/scaronni/open-gpu-kernel-modules/commit/38c5b5c28b2a6253d6ebf36c2be6efeec73e9d1c.patch
+Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/fa9aba3c6614aaa1c59ce59e421872f2c9b1dabf.patch
+Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/2cc96d91cc4a5d3ae7a23371d0b847df135f5fe3.patch
+Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/699118f8c7cfc9c537f2adb1df526feb366858a9.patch
+Patch4:         https://github.com/scaronni/open-gpu-kernel-modules/commit/95191462a23cb6986c48e2da2534c1e994bfb851.patch
 
 # The run file contains precompiled C++ code for the open modules:
 #   kernel-open/nvidia/nv-kernel.o_binary
@@ -69,6 +68,10 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Wed Dec 02 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-1
+- Update to 620.85.02.
+- Drop PCI sysfs config file patch, no longer needed.
+
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 3:620.73.04-4
 - Require dkms for the scriptlets.
 
