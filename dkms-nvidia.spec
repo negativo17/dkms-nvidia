@@ -3,7 +3,7 @@
 
 Name:           dkms-%{dkms_name}
 Version:        620.85.02
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -16,7 +16,6 @@ Patch0:         https://github.com/scaronni/open-gpu-kernel-modules/commit/38c5b
 Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/fa9aba3c6614aaa1c59ce59e421872f2c9b1dabf.patch
 Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/2cc96d91cc4a5d3ae7a23371d0b847df135f5fe3.patch
 Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/699118f8c7cfc9c537f2adb1df526feb366858a9.patch
-Patch4:         https://github.com/scaronni/open-gpu-kernel-modules/commit/95191462a23cb6986c48e2da2534c1e994bfb851.patch
 
 # The run file contains precompiled C++ code for the open modules:
 #   kernel-open/nvidia/nv-kernel.o_binary
@@ -68,6 +67,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Fri Dec 04 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-2
+- Drop multi tile CRTC monitors patch.
+
 * Wed Dec 02 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-1
 - Update to 620.85.02.
 - Drop PCI sysfs config file patch, no longer needed.
