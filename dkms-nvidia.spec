@@ -3,7 +3,7 @@
 
 Name:           dkms-%{dkms_name}
 Version:        620.85.02
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -13,9 +13,9 @@ BuildArch:      noarch
 Source0:        https://github.com/NVIDIA/open-gpu-kernel-modules/archive/%{version}/open-gpu-kernel-modules-%{version}.tar.gz
 Source1:        %{name}.conf
 Patch0:         https://github.com/scaronni/open-gpu-kernel-modules/commit/38c5b5c28b2a6253d6ebf36c2be6efeec73e9d1c.patch
-Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/fa9aba3c6614aaa1c59ce59e421872f2c9b1dabf.patch
-Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/2cc96d91cc4a5d3ae7a23371d0b847df135f5fe3.patch
-Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/699118f8c7cfc9c537f2adb1df526feb366858a9.patch
+Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/0daa68bbceb54abdaa00c114e56ec0a4049d47d3.patch
+Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/634f8230c9f854e97f486e38955a875ea7141263.patch
+Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/5ed692c2863c78f9e02d4fa121488126eb16b45f.patch
 
 BuildRequires:  sed
 
@@ -67,6 +67,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Tue Dec 22 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-3
+- Restore DisplayPort CEC state after suspend.
+
 * Fri Dec 04 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-2
 - Drop multi tile CRTC monitors patch.
 
