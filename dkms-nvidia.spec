@@ -3,7 +3,7 @@
 
 Name:           dkms-%{dkms_name}
 Version:        620.85.02
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        NVIDIA display driver kernel module
 Epoch:          3
 License:        NVIDIA License
@@ -17,6 +17,7 @@ Patch1:         https://github.com/scaronni/open-gpu-kernel-modules/commit/0daa6
 Patch2:         https://github.com/scaronni/open-gpu-kernel-modules/commit/634f8230c9f854e97f486e38955a875ea7141263.patch
 Patch3:         https://github.com/scaronni/open-gpu-kernel-modules/commit/5ed692c2863c78f9e02d4fa121488126eb16b45f.patch
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 # The run file contains precompiled C++ code for the open modules:
@@ -54,19 +55,18 @@ cp -fr * %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 rm -f %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/*/dkms.conf
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-4
+- Use the dkms scriptlet macros.
+
 * Tue Dec 22 2026 Simone Caronni <negativo17@gmail.com> - 3:620.85.02-3
 - Restore DisplayPort CEC state after suspend.
 
